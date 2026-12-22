@@ -355,7 +355,7 @@ with tab3:
 # TAB 4: MAP
 with tab4:
     st.subheader("Campsite Locations")
-    fig_map = px.scatter_mapbox(
+    fig_map = px.scatter_map(
         filtered_df,
         lat="lat",
         lon="lon",
@@ -371,8 +371,13 @@ with tab4:
         color="match_score",
         size=[15] * len(filtered_df),
         color_continuous_scale="Turbo",
+        map_style="open-street-map",
+        center={
+            "lat": float(filtered_df["lat"].mean()),
+            "lon": float(filtered_df["lon"].mean()),
+        },
         zoom=5,
         height=520,
     )
-    fig_map.update_layout(mapbox_style="open-street-map", margin={"r": 0, "t": 0, "l": 0, "b": 0})
-    st.plotly_chart(fig_map, use_container_width=True)
+    fig_map.update_layout(margin={"r": 0, "t": 0, "l": 0, "b": 0})
+    st.plotly_chart(fig_map, width="stretch")
